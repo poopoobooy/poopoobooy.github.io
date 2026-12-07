@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ascend Inference &amp; Distributed Training — Xiao Wang</title>
+  <meta name="description" content="On-site Ascend engineering at Huawei: cross-layer debugging across inference frameworks, operators, and distributed communication.">
+  <meta property="og:title" content="Ascend Inference &amp; Distributed Training — Xiao Wang">
+  <link rel="alternate" hreflang="en" href="systems.html">
+  <link rel="alternate" hreflang="zh-Hans" href="../zh/work/systems.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=IBM+Plex+Mono:wght@400&family=Inter:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <header class="chrome">
+    <a class="wordmark" href="../index.html">Xiao Wang</a>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="../work.html" aria-current="page">Work</a></li>
+        <li><a href="../research.html">Research</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a class="lang" href="../zh/work/systems.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></li>
+      </ul>
+    </nav>
+  </header>
+  <article class="article">
+    <a class="back" href="../work.html">Work</a>
+    <p class="kicker">Huawei · 2024.03 – 2024.09</p>
+    <h1>Ascend inference &amp; distributed training</h1>
+    <p class="deck">On-site engineering for large-scale training and inference on Ascend. I took issues reported by model teams, traced them across the inference framework, operators, and distributed communication, and drove them to verified resolution.</p>
+    <dl class="facts">
+      <div><dt>Organization</dt><dd>Huawei</dd></div>
+      <div><dt>Role</dt><dd>On-site Engineer, Ascend</dd></div>
+      <div><dt>Scale</dt><dd>Enterprise training and inference across hundreds of accelerators, multi-node</dd></div>
+    </dl>
+
+    <div class="flow">
+      <article>
+        <span class="ix">01</span>
+        <h3>Workload</h3>
+        <p>Environment checks, execution state, log analysis, and reproduction of the reported failure.</p>
+      </article>
+      <article>
+        <span class="ix">02</span>
+        <h3>Framework</h3>
+        <p>Model loading, operator dispatch, shape / dtype / layout compatibility, runtime consistency.</p>
+      </article>
+      <article>
+        <span class="ix">03</span>
+        <h3>Operators</h3>
+        <p>Operator compatibility and execution behavior; agreement between framework and kernel on tensor specs.</p>
+      </article>
+      <article>
+        <span class="ix">04</span>
+        <h3>Communication</h3>
+        <p>Multi-device synchronization, collective communication, and compute–communication coordination.</p>
+      </article>
+      <article>
+        <span class="ix">05</span>
+        <h3>Resolution</h3>
+        <p>Fix verification, handoff to the model team, and a technical write-up.</p>
+      </article>
+    </div>
+
+    <h2 class="kicker chain-label">Issue lifecycle</h2>
+    <ol class="chain">
+      <li>
+        <span class="ix">01</span>
+        <strong>Intake</strong>
+        <p>A model team reports a run that fails, hangs, drifts numerically, or underperforms.</p>
+      </li>
+      <li>
+        <span class="ix">02</span>
+        <strong>Reproduce</strong>
+        <p>Inspect the environment and logs, then reproduce and narrow the case to a minimal failing setup.</p>
+      </li>
+      <li>
+        <span class="ix">03</span>
+        <strong>Localize</strong>
+        <p>Separate symptoms that look identical at the model level into the layer that actually caused them: framework, operator, or communication.</p>
+      </li>
+      <li>
+        <span class="ix">04</span>
+        <strong>Coordinate</strong>
+        <p>Bring the evidence to the owning team and work the fix through with them.</p>
+      </li>
+      <li>
+        <span class="ix">05</span>
+        <strong>Close</strong>
+        <p>Confirm the original workload runs cleanly, report back, and document the root cause.</p>
+      </li>
+    </ol>
+
+    <blockquote class="quote">A model-level failure often starts below the model. The skill is reading one symptom across every layer of the stack.</blockquote>
+  </article>
+  <footer class="foot">
+    <a class="wordmark" href="../index.html">Xiao Wang</a>
+    <a class="foot-mail" href="mailto:xiaowangsama@bupt.edu.cn">xiaowangsama@bupt.edu.cn</a>
+  </footer>
+</body>
+</html>

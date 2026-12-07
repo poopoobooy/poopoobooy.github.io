@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video-MMMU — 肖旺</title>
+  <meta name="description" content="Video-MMMU，ACL 2026。评测模型从多学科专业视频中获取知识的能力。">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="alternate" hreflang="zh-Hans" href="video-mmmu.html">
+  <link rel="alternate" hreflang="en" href="../../work/video-mmmu.html">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Noto+Sans+SC:wght@400&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+  <header class="chrome">
+    <a class="wordmark" href="../index.html">肖旺</a>
+    <nav aria-label="主导航">
+      <ul class="nav">
+        <li><a href="../work.html">工作</a></li>
+        <li><a href="../research.html" aria-current="page">研究</a></li>
+        <li><a href="../about.html">关于</a></li>
+        <li><a href="../contact.html">联系</a></li>
+        <li><a class="lang" href="../../work/video-mmmu.html" hreflang="en" lang="en">EN</a></li>
+      </ul>
+    </nav>
+  </header>
+  <article class="article">
+    <a class="back" href="../research.html">研究</a>
+    <p class="kicker">ACL 2026 · 南洋理工大学 MMLab</p>
+    <h1>Video-MMMU</h1>
+    <p class="deck">评测多模态模型能否从专业讲座视频中真正获取知识，而不只是识别画面内容。</p>
+    <dl class="facts">
+      <div><dt>发表</dt><dd>ACL 2026 主会</dd></div>
+      <div><dt>团队</dt><dd>南洋理工大学 MMLab</dd></div>
+      <div><dt>角色</dt><dd>论文作者</dd></div>
+      <div><dt>贡献</dt><dd>长视频数据管线 · 任务组织 · 评测框架 · LMMs-Eval 适配</dd></div>
+    </dl>
+    <div class="flow" aria-label="Video-MMMU 认知维度">
+      <article>
+        <span class="ix">01</span>
+        <h3>感知</h3>
+        <p>模型能否提取视频中呈现的关键信息？</p>
+      </article>
+      <article>
+        <span class="ix">02</span>
+        <h3>理解</h3>
+        <p>能否理解视频讲授的概念与方法？</p>
+      </article>
+      <article>
+        <span class="ix">03</span>
+        <h3>迁移</h3>
+        <p>能否把学到的知识用于新问题？</p>
+      </article>
+    </div>
+    <div class="prose">
+      <p>医学、工程、理科等学科的讲座视频，要求模型沿时间跟随论证，把视频当作证据。Video-MMMU 将浅层视觉识别与真正的知识获取区分开，并直接度量知识增益：模型看完视频后，比看之前进步了多少。</p>
+      <p>我负责长讲座视频的处理管线、基准任务组织与评测框架实现，相关任务适配已集成进社区广泛使用的开源评测框架 LMMs-Eval。</p>
+    </div>
+  </article>
+  <footer class="foot">
+    <a class="wordmark" href="../index.html">肖旺</a>
+    <a class="foot-mail" href="mailto:xiaowangsama@bupt.edu.cn">xiaowangsama@bupt.edu.cn</a>
+  </footer>
+</body>
+</html>

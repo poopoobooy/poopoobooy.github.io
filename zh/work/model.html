@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多模态基础模型开发 — 肖旺</title>
+  <meta name="description" content="华为多模态基础模型：合成数据、知识蒸馏、后训练、能力评测与模型版本迭代。">
+  <meta property="og:title" content="多模态基础模型开发 — 肖旺">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="alternate" hreflang="zh-Hans" href="model.html">
+  <link rel="alternate" hreflang="en" href="../../work/model.html">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Noto+Sans+SC:wght@400&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+  <header class="chrome">
+    <a class="wordmark" href="../index.html">肖旺</a>
+    <nav aria-label="主导航">
+      <ul class="nav">
+        <li><a href="../work.html" aria-current="page">工作</a></li>
+        <li><a href="../research.html">研究</a></li>
+        <li><a href="../about.html">关于</a></li>
+        <li><a href="../contact.html">联系</a></li>
+        <li><a class="lang" href="../../work/model.html" hreflang="en" lang="en">EN</a></li>
+      </ul>
+    </nav>
+  </header>
+  <article class="article">
+    <a class="back" href="../work.html">工作</a>
+    <p class="kicker">华为 · 2026 至今</p>
+    <h1>多模态基础模型开发</h1>
+    <p class="deck">我的工作覆盖决定多模态基础模型能力的各个环节——数据、蒸馏、后训练与评测，以及把每一次评测结果转化为更好下一版模型的迭代闭环。</p>
+    <dl class="facts">
+      <div><dt>机构</dt><dd>华为</dd></div>
+      <div><dt>岗位</dt><dd>多模态基础模型预训练实习生</dd></div>
+      <div><dt>范围</dt><dd>合成数据 · 知识蒸馏 · 后训练 · 能力评测 · 生成模型</dd></div>
+    </dl>
+
+    <div class="flow" aria-label="模型开发生命周期">
+      <article>
+        <span class="ix">01</span>
+        <h3>数据</h3>
+        <p>围绕目标能力设计合成数据，控制质量与覆盖。</p>
+      </article>
+      <article>
+        <span class="ix">02</span>
+        <h3>蒸馏</h3>
+        <p>把教师模型输出转化为学生模型可学习的监督。</p>
+      </article>
+      <article>
+        <span class="ix">03</span>
+        <h3>后训练</h3>
+        <p>用面向能力的数据，把期望行为显式化。</p>
+      </article>
+      <article>
+        <span class="ix">04</span>
+        <h3>评测</h3>
+        <p>版本间对比：哪里提升，哪里回退，原因是什么。</p>
+      </article>
+      <article>
+        <span class="ix">05</span>
+        <h3>迭代</h3>
+        <p>评测结论回流到数据与训练，产出下一版模型。</p>
+      </article>
+    </div>
+    <p class="lede-note">模型版本是比较的基本单位；数据与监督在版本之间持续打磨。</p>
+
+    <div class="prose">
+      <h2>数据开发</h2>
+      <p>合成样本的价值取决于它提供的监督质量。我围绕目标能力设计生成任务，并从语义正确性、指令遵循、跨模态一致性和覆盖度几个维度检验产出。</p>
+      <p>近重复样本会被剔除，因为它们只会撑大数据量而不带来新信息；困难、歧义和易错样本则被有意保留，它们准确标出了能力尚未覆盖的边界。目标是更强的训练信号，而不是更大的数据集。</p>
+
+      <h2>知识蒸馏</h2>
+      <p>生成产出候选，蒸馏决定哪些候选成为训练目标。教师模型的回答可能很流畅，却教错了行为：偏离指令、与另一模态矛盾，或强化了训练目标并不希望的倾向。</p>
+      <p>我构建蒸馏数据时，确保教师输出、原始任务与学生模型的学习目标三者对齐。</p>
+
+      <h2>后训练</h2>
+      <p>后训练是把期望行为显式化的阶段。我准备面向特定能力的后训练数据，并追踪每一轮训练强化了什么：哪些能力变得更可靠，哪些相邻能力开始回退。</p>
+
+      <h2>能力评测</h2>
+      <p>我在多个模型版本和多个基准上开展能力评测，把每一次分数变化拆解到模态、任务与能力层面。出现回退时，追溯其来源是数据、监督还是测试条件，并把结论直接带入下一轮迭代。</p>
+      <div class="matrix" role="img" aria-label="评测维度：模型版本、模态、任务、能力。">
+        <span>版本</span>
+        <span>模态</span>
+        <span>任务</span>
+        <span>能力</span>
+      </div>
+      <p>能力维度包括语义理解、指令遵循、跨模态对齐、时序推理、生成质量与一致性。</p>
+
+      <h2>模型版本迭代</h2>
+      <p>每一轮迭代都把观察到的失败对应到数据或训练上的具体改动，再由下一次评测确认改动是否奏效。数据、监督、训练、评测、诊断——这个闭环推动模型从一个版本走向下一个版本。</p>
+
+      <h2>生成模型与全双工交互</h2>
+      <p>参与视频与图像生成的任务设计和实验，并独立开展全双工交互方向的探索。</p>
+    </div>
+
+    <div class="cols3">
+      <article>
+        <h3>视频生成</h3>
+        <p class="prose">围绕提示遵循、时序与运动连贯性、主体与场景一致性、空间关系和事件顺序进行任务设计与实验。</p>
+      </article>
+      <article>
+        <h3>图像生成</h3>
+        <p class="prose">围绕文图对齐、构图、属性绑定、空间关系、细粒度指令遵循与可控性进行任务设计与实验。</p>
+      </article>
+      <article>
+        <h3>全双工交互</h3>
+        <p class="prose">独立开展实验与结果分析，研究流式感知、响应时机、打断处理，以及输入输出重叠时的交互连贯性。</p>
+      </article>
+    </div>
+
+    <blockquote class="quote">模型能力不只由架构决定。数据质量、监督设计、后训练目标、评测覆盖与迭代策略，共同决定模型最终学会做什么。</blockquote>
+  </article>
+  <footer class="foot">
+    <a class="wordmark" href="../index.html">肖旺</a>
+    <a class="foot-mail" href="mailto:xiaowangsama@bupt.edu.cn">xiaowangsama@bupt.edu.cn</a>
+  </footer>
+</body>
+</html>

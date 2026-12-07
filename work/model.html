@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multimodal Foundation Model Development — Xiao Wang</title>
+  <meta name="description" content="Synthetic data, distillation, post-training, capability evaluation, and model-version iteration for multimodal foundation models at Huawei.">
+  <meta property="og:title" content="Multimodal Foundation Model Development — Xiao Wang">
+  <link rel="alternate" hreflang="en" href="model.html">
+  <link rel="alternate" hreflang="zh-Hans" href="../zh/work/model.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=IBM+Plex+Mono:wght@400&family=Inter:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <header class="chrome">
+    <a class="wordmark" href="../index.html">Xiao Wang</a>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="../work.html" aria-current="page">Work</a></li>
+        <li><a href="../research.html">Research</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a class="lang" href="../zh/work/model.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></li>
+      </ul>
+    </nav>
+  </header>
+  <article class="article">
+    <a class="back" href="../work.html">Work</a>
+    <p class="kicker">Huawei · 2026 – present</p>
+    <h1>Multimodal foundation model development</h1>
+    <p class="deck">I work across the stages that determine what a multimodal foundation model can do — data, distillation, post-training, and evaluation — and across the loop that turns each evaluation into a better next version.</p>
+    <dl class="facts">
+      <div><dt>Organization</dt><dd>Huawei</dd></div>
+      <div><dt>Role</dt><dd>Multimodal Foundation Model Pre-training Intern</dd></div>
+      <div><dt>Scope</dt><dd>Synthetic data · Distillation · Post-training · Evaluation · Generation</dd></div>
+    </dl>
+
+    <div class="flow" aria-label="Model development lifecycle">
+      <article>
+        <span class="ix">01</span>
+        <h3>Data</h3>
+        <p>Synthetic data designed around target capabilities, with quality and coverage control.</p>
+      </article>
+      <article>
+        <span class="ix">02</span>
+        <h3>Distillation</h3>
+        <p>Teacher outputs turned into supervision a student model can learn from.</p>
+      </article>
+      <article>
+        <span class="ix">03</span>
+        <h3>Post-training</h3>
+        <p>Capability-specific data that makes intended behavior explicit.</p>
+      </article>
+      <article>
+        <span class="ix">04</span>
+        <h3>Evaluation</h3>
+        <p>Version-over-version comparison: what improved, what regressed, and why.</p>
+      </article>
+      <article>
+        <span class="ix">05</span>
+        <h3>Iteration</h3>
+        <p>Findings fed back into data and training for the next model version.</p>
+      </article>
+    </div>
+    <p class="lede-note">Model versions are the unit of comparison. Data and supervision are refined continuously between them.</p>
+
+    <div class="prose">
+      <h2>Data development</h2>
+      <p>A synthetic sample is only as valuable as the supervision it provides. I design generation tasks around the capability being targeted, then check the output for semantic correctness, instruction fidelity, cross-modal consistency, and coverage.</p>
+      <p>Near-duplicates are removed because they inflate a dataset without teaching anything new. Hard, ambiguous, and failure-prone cases are kept on purpose: they mark exactly where the capability still breaks. The goal is a stronger training signal, not a larger dataset.</p>
+
+      <h2>Distillation</h2>
+      <p>Generation produces candidates; distillation decides which of them become training targets. A teacher response can be fluent and still teach the wrong behavior — drifting from the instruction, contradicting another modality, or reinforcing something the objective does not want.</p>
+      <p>I build distillation data so that the teacher’s output, the original task, and the student’s learning objective stay aligned.</p>
+
+      <h2>Post-training</h2>
+      <p>Post-training is where intended behavior becomes explicit. I prepare capability-specific post-training data and track what each round reinforces: which capabilities become more reliable, and which adjacent ones start to regress.</p>
+
+      <h2>Evaluation</h2>
+      <p>I run capability evaluation across model versions and benchmarks, and read every score change at the level of modality, task, and capability. When a version regresses, I trace the cause back to data, supervision, or test conditions, and the finding goes straight into the next round.</p>
+      <div class="matrix" role="img" aria-label="Evaluation dimensions: model version, modality, task, capability.">
+        <span>Version</span>
+        <span>Modality</span>
+        <span>Task</span>
+        <span>Capability</span>
+      </div>
+      <p>Capability dimensions include semantic understanding, instruction following, cross-modal alignment, temporal reasoning, generation quality, and consistency.</p>
+
+      <h2>Model-version iteration</h2>
+      <p>Each cycle connects an observed failure to a concrete change in data or training, and the next evaluation confirms whether the fix held. This loop — data, supervision, training, evaluation, diagnosis — is what moves a model from one version to the next.</p>
+
+      <h2>Generative models &amp; full-duplex interaction</h2>
+      <p>Generation-task design and experiments for video and image models, and an independent study of full-duplex interaction.</p>
+    </div>
+
+    <div class="cols3">
+      <article>
+        <h3>Video generation</h3>
+        <p class="prose">Task design and experiments around prompt adherence, temporal and motion coherence, subject and scene consistency, spatial relations, and event ordering.</p>
+      </article>
+      <article>
+        <h3>Image generation</h3>
+        <p class="prose">Task design and experiments around text-image alignment, composition, attribute binding, spatial relations, fine-grained instruction following, and controllability.</p>
+      </article>
+      <article>
+        <h3>Full-duplex</h3>
+        <p class="prose">Independent experiments and analysis on streaming perception, response timing, barge-in handling, and interaction continuity when input and output overlap.</p>
+      </article>
+    </div>
+
+    <blockquote class="quote">Model capability is shaped by more than architecture. Data quality, supervision design, post-training objectives, evaluation coverage, and iteration strategy all decide what a model learns to do.</blockquote>
+  </article>
+  <footer class="foot">
+    <a class="wordmark" href="../index.html">Xiao Wang</a>
+    <a class="foot-mail" href="mailto:xiaowangsama@bupt.edu.cn">xiaowangsama@bupt.edu.cn</a>
+  </footer>
+</body>
+</html>

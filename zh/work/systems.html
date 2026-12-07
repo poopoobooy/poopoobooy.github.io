@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>昇腾推理与分布式训练 — 肖旺</title>
+  <meta name="description" content="华为昇腾现场工程：跨推理框架、算子与分布式通信的问题定位与闭环。">
+  <meta property="og:title" content="昇腾推理与分布式训练 — 肖旺">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="alternate" hreflang="zh-Hans" href="systems.html">
+  <link rel="alternate" hreflang="en" href="../../work/systems.html">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Noto+Sans+SC:wght@400&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+  <header class="chrome">
+    <a class="wordmark" href="../index.html">肖旺</a>
+    <nav aria-label="主导航">
+      <ul class="nav">
+        <li><a href="../work.html" aria-current="page">工作</a></li>
+        <li><a href="../research.html">研究</a></li>
+        <li><a href="../about.html">关于</a></li>
+        <li><a href="../contact.html">联系</a></li>
+        <li><a class="lang" href="../../work/systems.html" hreflang="en" lang="en">EN</a></li>
+      </ul>
+    </nav>
+  </header>
+  <article class="article">
+    <a class="back" href="../work.html">工作</a>
+    <p class="kicker">华为 · 2024.03 – 2024.09</p>
+    <h1>昇腾推理与分布式训练</h1>
+    <p class="deck">面向昇腾平台大规模训练与推理的现场工程。承接模型团队反馈的问题，跨推理框架、算子与分布式通信逐层定位，并推动到验证闭环。</p>
+    <dl class="facts">
+      <div><dt>机构</dt><dd>华为</dd></div>
+      <div><dt>岗位</dt><dd>昇腾现场工程师</dd></div>
+      <div><dt>规模</dt><dd>数百张加速卡、多节点的企业级训练与推理任务</dd></div>
+    </dl>
+
+    <div class="flow">
+      <article>
+        <span class="ix">01</span>
+        <h3>负载</h3>
+        <p>环境检查、执行状态、日志分析，复现上报的问题。</p>
+      </article>
+      <article>
+        <span class="ix">02</span>
+        <h3>框架</h3>
+        <p>模型加载、算子下发、shape / dtype / layout 兼容性与运行时一致性。</p>
+      </article>
+      <article>
+        <span class="ix">03</span>
+        <h3>算子</h3>
+        <p>算子兼容性与执行行为；框架与 kernel 对张量规格的一致性。</p>
+      </article>
+      <article>
+        <span class="ix">04</span>
+        <h3>通信</h3>
+        <p>多卡同步、集合通信，以及计算与通信的协同。</p>
+      </article>
+      <article>
+        <span class="ix">05</span>
+        <h3>闭环</h3>
+        <p>修复验证、交付模型团队，并沉淀技术总结。</p>
+      </article>
+    </div>
+
+    <h2 class="kicker chain-label">问题处理流程</h2>
+    <ol class="chain">
+      <li>
+        <span class="ix">01</span>
+        <strong>接收</strong>
+        <p>模型团队反馈训练或推理任务失败、卡死、数值漂移或性能异常。</p>
+      </li>
+      <li>
+        <span class="ix">02</span>
+        <strong>复现</strong>
+        <p>检查环境与日志，复现问题并收敛到最小失败场景。</p>
+      </li>
+      <li>
+        <span class="ix">03</span>
+        <strong>定位</strong>
+        <p>把模型层面表现相同的症状，拆分到真正的根因层：框架、算子或通信。</p>
+      </li>
+      <li>
+        <span class="ix">04</span>
+        <strong>协同</strong>
+        <p>携带证据对接对应团队，共同推进修复。</p>
+      </li>
+      <li>
+        <span class="ix">05</span>
+        <strong>闭环</strong>
+        <p>确认原任务恢复正常，向模型团队回报，并记录根因。</p>
+      </li>
+    </ol>
+
+    <blockquote class="quote">模型层面的故障，根因往往在模型之下。关键能力是沿着整个技术栈读懂同一个症状。</blockquote>
+  </article>
+  <footer class="foot">
+    <a class="wordmark" href="../index.html">肖旺</a>
+    <a class="foot-mail" href="mailto:xiaowangsama@bupt.edu.cn">xiaowangsama@bupt.edu.cn</a>
+  </footer>
+</body>
+</html>

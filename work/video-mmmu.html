@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video-MMMU — Xiao Wang</title>
+  <meta name="description" content="Video-MMMU, ACL 2026. Evaluating knowledge acquisition from multi-discipline professional videos.">
+  <link rel="alternate" hreflang="en" href="video-mmmu.html">
+  <link rel="alternate" hreflang="zh-Hans" href="../zh/work/video-mmmu.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=IBM+Plex+Mono:wght@400&family=Inter:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <header class="chrome">
+    <a class="wordmark" href="../index.html">Xiao Wang</a>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="../work.html">Work</a></li>
+        <li><a href="../research.html" aria-current="page">Research</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a class="lang" href="../zh/work/video-mmmu.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></li>
+      </ul>
+    </nav>
+  </header>
+  <article class="article">
+    <a class="back" href="../research.html">Research</a>
+    <p class="kicker">ACL 2026 · MMLab@NTU</p>
+    <h1>Video-MMMU</h1>
+    <p class="deck">A benchmark for whether multimodal models acquire knowledge from professional lecture videos — not just recognize what is on screen.</p>
+    <dl class="facts">
+      <div><dt>Venue</dt><dd>ACL 2026, Main Conference</dd></div>
+      <div><dt>Group</dt><dd>MMLab@NTU</dd></div>
+      <div><dt>Role</dt><dd>Co-author</dd></div>
+      <div><dt>Contribution</dt><dd>Long-video data pipeline · Task organization · Evaluation harness · LMMs-Eval adapters</dd></div>
+    </dl>
+    <div class="flow" aria-label="Video-MMMU cognitive tracks">
+      <article>
+        <span class="ix">01</span>
+        <h3>Perception</h3>
+        <p>Can the model extract the key information presented in the video?</p>
+      </article>
+      <article>
+        <span class="ix">02</span>
+        <h3>Comprehension</h3>
+        <p>Does it understand the concept or method being taught?</p>
+      </article>
+      <article>
+        <span class="ix">03</span>
+        <h3>Adaptation</h3>
+        <p>Can it apply what it learned to a new problem?</p>
+      </article>
+    </div>
+    <div class="prose">
+      <p>Lectures in medicine, engineering, science, and other disciplines ask a model to follow an argument across time and use the video as evidence. Video-MMMU separates shallow visual recognition from genuine knowledge acquisition, and measures the gain directly: how much better a model performs after watching the video than before.</p>
+      <p>I built the pipeline for processing long-form lecture video, organized the benchmark tasks, and implemented the evaluation harness. The task adapters are integrated into LMMs-Eval, the open-source evaluation framework used across the community.</p>
+    </div>
+  </article>
+  <footer class="foot">
+    <a class="wordmark" href="../index.html">Xiao Wang</a>
+    <a class="foot-mail" href="mailto:xiaowangsama@bupt.edu.cn">xiaowangsama@bupt.edu.cn</a>
+  </footer>
+</body>
+</html>

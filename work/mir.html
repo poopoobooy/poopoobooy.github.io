@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MIR Benchmark — Xiao Wang</title>
+  <meta name="description" content="MIR Benchmark, ICCV 2025. Progressive interleaved multi-image reasoning with verifiable synthetic data and curriculum post-training.">
+  <link rel="alternate" hreflang="en" href="mir.html">
+  <link rel="alternate" hreflang="zh-Hans" href="../zh/work/mir.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=IBM+Plex+Mono:wght@400&family=Inter:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <header class="chrome">
+    <a class="wordmark" href="../index.html">Xiao Wang</a>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="../work.html">Work</a></li>
+        <li><a href="../research.html" aria-current="page">Research</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a class="lang" href="../zh/work/mir.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></li>
+      </ul>
+    </nav>
+  </header>
+  <article class="article">
+    <a class="back" href="../research.html">Research</a>
+    <p class="kicker">ICCV 2025</p>
+    <h1>MIR Benchmark</h1>
+    <p class="deck">A benchmark for interleaved multi-image reasoning, paired with a curriculum that trains models from easy cases to hard ones.</p>
+    <dl class="facts">
+      <div><dt>Paper</dt><dd>From Easy to Hard: Progressive Interleaved Multi-Image Reasoning</dd></div>
+      <div><dt>Venue</dt><dd>ICCV 2025</dd></div>
+      <div><dt>Role</dt><dd>Co-author</dd></div>
+      <div><dt>Contribution</dt><dd>Verifiable data pipeline · Difficulty stratification · Training and evaluation code</dd></div>
+    </dl>
+    <div class="flow" aria-label="How MIR is built">
+      <article>
+        <span class="ix">01</span>
+        <h3>Verifiable data</h3>
+        <p>Geometric scenes rendered with Qt / OpenGL. Answers are computed, so every label can be checked.</p>
+      </article>
+      <article>
+        <span class="ix">02</span>
+        <h3>Difficulty</h3>
+        <p>Repeated sampling with Qwen2.5-VL stratifies items by how reliably the model solves them.</p>
+      </article>
+      <article>
+        <span class="ix">03</span>
+        <h3>Curriculum</h3>
+        <p>Post-training starts on easy items and progressively removes hints until the reasoning chain stands on its own.</p>
+      </article>
+    </div>
+    <div class="prose">
+      <p>Interleaved reasoning requires a model to move across several images and hold a chain of evidence: what the scene is, what each region refers to, and what follows from the previous step. Synthetic geometry makes every step of that chain verifiable.</p>
+      <p>I built the verifiable data pipeline and the difficulty stratification, and wrote part of the curriculum training and evaluation code.</p>
+    </div>
+  </article>
+  <footer class="foot">
+    <a class="wordmark" href="../index.html">Xiao Wang</a>
+    <a class="foot-mail" href="mailto:xiaowangsama@bupt.edu.cn">xiaowangsama@bupt.edu.cn</a>
+  </footer>
+</body>
+</html>
